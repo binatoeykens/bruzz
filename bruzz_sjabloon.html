@@ -130,8 +130,8 @@ h1 { font:900 34px/1.02 var(--slab); letter-spacing:-.005em; color:var(--rood); 
 .plot { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 /* Op kleine telefoons is er geen plaats voor de ondertitel: die uitleg staat ook in de tekst erboven */
 @media (max-height:740px) { .scrolly .grafiek > .sub { display:none; } .scrolly .plot { height:clamp(160px, calc(100svh - 460px), 300px); } }
-.stap { height:75svh; }
-.stap:last-child { height:60svh; }
+.stap { height:min(75svh, 540px); }  /* scrollafstand per stap: op hoge schermen (iPad) niet langer dan 540px */
+.stap:last-child { height:60svh; }  /* de laatste stap houdt de grafiek nog even vast, dus die blijft relatief */
 .stap p { margin:0; }
 .markering { position:absolute; top:0; bottom:0; background:rgba(0,0,0,.07); transition:left 1.1s cubic-bezier(.65,0,.35,1), width 1.1s cubic-bezier(.65,0,.35,1), opacity .4s; }
 /* Ruimte boven het kader groeit mee met de schermhoogte: krap op kleine telefoons, ruim op grote */
