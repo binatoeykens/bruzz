@@ -1,0 +1,12 @@
+# Ruwe Statbel-data: te groot, download via de link in README.md
+TF_BUILDING_PERMITS.xlsx
+TF_BUILDING_PERMITS - kopie.xlsx
+
+# Persoonlijke editorinstellingen en losse bestanden
+*.code-workspace
+buildings
+__pycache__/
+
+# Werkbestanden
+tests.html
+analyse.html
