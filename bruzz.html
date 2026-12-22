@@ -137,6 +137,8 @@ h1 { font:900 34px/1.02 var(--slab); letter-spacing:-.005em; color:var(--rood); 
 .scrolly .grafiek { margin:0; }
 .scrolly .plot { height:clamp(160px, calc(100svh - 520px), 300px); margin-top:24px; }
 .scrolly-stappen { pointer-events:none; }
+/* Geen tekstselectie (blauwe handvatten) als je op mobiel lang op een grafiek drukt */
+.plot { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 /* Op kleine telefoons is er geen plaats voor de ondertitel: die uitleg staat ook in de tekst erboven */
 @media (max-height:740px) { .scrolly .grafiek > .sub { display:none; } .scrolly .plot { height:clamp(160px, calc(100svh - 460px), 300px); } }
 .stap { height:75svh; }
@@ -185,6 +187,9 @@ h1 { font:900 34px/1.02 var(--slab); letter-spacing:-.005em; color:var(--rood); 
 .geen-js .scrolly-vast { position:static; min-height:0; }
 .geen-js .kader { display:none; }
 .geen-js .stap { height:auto; margin:16px 0; padding:14px 18px; background:var(--roze-licht); }
+/* Met JavaScript zijn de stappen alleen onzichtbare scrollmarkeringen: hun tekst staat al in het roze kader.
+   Zonder dit schemert die tekst op mobiel door onder het vaste blok, zodra de adresbalk wegschuift en het scherm hoger wordt. */
+html:not(.geen-js) .stap p { visibility:hidden; }
 summary { cursor:pointer; margin-top:10px; }
 .grafiek details p { margin:6px 0 0; }
 #tip { position:fixed; z-index:6; pointer-events:none; background:#fff; border:1px solid var(--as); border-radius:4px; padding:6px 10px; font-size:13px; line-height:1.4; color:var(--inkt2); box-shadow:0 2px 8px rgba(0,0,0,.12); }
@@ -438,7 +443,7 @@ summary { cursor:pointer; margin-top:10px; }
 <div id="tip" hidden><strong></strong><span></span><span></span></div>
 <script>
 const tip = document.getElementById("tip"), waarde = tip.firstElementChild;
-const weg = () => { tip.hidden = true; };
+const weg = () => { tip.hidden = true; for (const k of document.querySelectorAll(".kruis")) k.hidden = true; };
 function toonTekst(tekst, px, py) {
   const delen = tekst.split("|");
   waarde.textContent = delen[0];
@@ -450,19 +455,25 @@ function toonTekst(tekst, px, py) {
   tip.style.left = Math.max(8, Math.min(innerWidth - t.width - 8, px - t.width / 2)) + "px";
   tip.style.top = Math.max(8, py - t.height - 8) + "px";
 }
-// Werkt met muis en met de vinger: wie over de grafiek veegt, ziet de maand onder de vinger
+// Met de muis: de maand onder de cursor verschijnt meteen.
+// Op een touchscreen alleen na een bewuste tik: wie scrolt en per ongeluk de grafiek raakt, ziet niets.
+// De tik blijft staan tot je verder scrolt of ergens anders tikt.
 for (const vak of document.querySelectorAll(".maand, .gewesten .plot")) {
   const tips = JSON.parse(vak.dataset.tips), kruis = vak.querySelector(".kruis");
-  vak.style.touchAction = "pan-y";
-  vak.addEventListener("pointermove", e => {
+  let muis = true;
+  function toon(x) {
     const r = vak.getBoundingClientRect();
-    const i = Math.max(0, Math.min(tips.length - 1, Math.floor((e.clientX - r.left) / r.width * tips.length)));
+    const i = Math.max(0, Math.min(tips.length - 1, Math.floor((x - r.left) / r.width * tips.length)));
+    weg();
     kruis.hidden = false; kruis.style.left = (i + .5) / tips.length * 100 + "%";
     toonTekst(tips[i], r.left + (i + .5) / tips.length * r.width, r.top);
-  });
-  vak.addEventListener("pointerleave", () => { weg(); kruis.hidden = true; });
-  vak.addEventListener("pointercancel", () => { weg(); kruis.hidden = true; });
+  }
+  vak.addEventListener("pointerdown", e => { muis = e.pointerType === "mouse"; });
+  vak.addEventListener("pointermove", e => { if (e.pointerType === "mouse") toon(e.clientX); });
+  vak.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") weg(); });
+  vak.addEventListener("click", e => { e.stopPropagation(); if (!muis) toon(e.clientX); muis = true; });
 }
+document.addEventListener("click", weg);  // tik naast de grafiek: tooltip weg
 // Scrolly: de stap die het midden van het scherm kruist, bepaalt de tekst en de markering.
 // Bij een nieuwe stap vervaagt de oude tekst en verschijnt de nieuwe (fade-out, dan fade-in).
 for (const scrolly of document.querySelectorAll(".scrolly")) {
