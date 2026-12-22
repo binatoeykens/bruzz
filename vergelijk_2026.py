@@ -391,7 +391,7 @@ def klikkaart(kaart_id, titel, gemeenten, kleuren, legende, onder, tabel_kop, ta
 <section class="herstelkaart" id="{kaart_id}">
   <style>
 {kleur_css}
-    .herstelkaart svg .contour path {{ fill:none; stroke-width:3px; pointer-events:none; cursor:default; }}
+    .herstelkaart svg .contour path {{ fill:none; stroke-width:1.5px; pointer-events:none; cursor:default; }}
     .herstelkaart .land {{ position:relative; width:85%; margin:32px auto 32px; }}  /* hoogstens 85% breed */
     .herstelkaart svg {{ position:static; display:block; width:100%; height:auto; overflow:visible; }}
     .herstelkaart svg path {{ stroke:rgba(255,255,255,.55); stroke-width:1px; vector-effect:non-scaling-stroke; stroke-linejoin:round; cursor:pointer; outline:none; }}

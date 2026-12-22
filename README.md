@@ -1,4 +1,4 @@
-# Grotere appartementsblokken trekken cijfers woningbouw uit het slop
+# Meer woningen, minder gebouwen: Brussel vergunt vooral grote blokken
 
 Data-artikel voor BRUZZ over vergunde nieuwbouwwoningen en renovaties in Brussel, op basis van de bouwvergunningen van Statbel.
 

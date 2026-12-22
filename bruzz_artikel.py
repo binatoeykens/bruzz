@@ -61,7 +61,7 @@ TEKENING = r"""<!--
 
             tibo
 
-   Grotere appartementsblokken trekken cijfers woningbouw uit het slop
+   Meer woningen, minder gebouwen: Brussel vergunt vooral grote blokken
    Data: Statbel, bouwvergunningen en gebouwenpark (CC BY 4.0)
 -->
 """
