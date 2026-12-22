@@ -61,7 +61,7 @@ TEKENING = r"""<!--
 
             tibo
 
-   Appartementsblokken trekken cijfers woningbouw uit het slop
+   Grotere appartementsblokken trekken cijfers woningbouw uit het slop
    Data: Statbel, bouwvergunningen en gebouwenpark (CC BY 4.0)
 -->
 """

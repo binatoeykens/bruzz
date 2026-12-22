@@ -1,4 +1,4 @@
-# Appartementsblokken trekken cijfers woningbouw uit het slop
+# Grotere appartementsblokken trekken cijfers woningbouw uit het slop
 
 Data-artikel voor BRUZZ over vergunde nieuwbouwwoningen en renovaties in Brussel, op basis van de bouwvergunningen van Statbel.
 
