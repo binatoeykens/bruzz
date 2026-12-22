@@ -23,14 +23,14 @@ uitleg = re.match(r'\n  <p class="sub">(.*?)</p>', binnen[i:], flags=re.S)
 # Geen "Bekijk als tabel" in het artikel
 rest = re.sub(r'\n?\s*<details><summary>Bekijk als tabel</summary>.*?</details>', "", binnen[i + uitleg.end():], flags=re.S)
 noot = (f'<div class="grafiek grafiek-noot">\n  <details><summary>Hoe lees je deze grafiek?</summary><p>{uitleg[1]}</p></details>{rest}\n'
-        '  <p class="bron">Bron: Statbel, bouwvergunningen (CC BY 4.0), eigen berekeningen</p>\n</div>')
+        '  <p class="bron">Bron: Statbel, eigen berekeningen</p>\n</div>')
 
 kaart = re.search(r'<section class="herstelkaart"[^>]*>.*?</section>', tests, flags=re.S)
 if kaart is None:
     raise SystemExit("Geen kaart per gemeente gevonden in bruzz_grafieken.html: draai eerst vergelijk_2026.py.")
 kaart = re.sub(r'\n?\s*<details><summary>Cijfers per gemeente als tabel</summary>.*?</details>', "", kaart[0], flags=re.S)
 kaart = kaart.replace('<section class="herstelkaart"', '<section class="herstelkaart grafiek"', 1).replace(
-    "</section>", '  <p class="bron">Bron: Statbel, bouwvergunningen (CC BY 4.0), eigen berekeningen</p>\n</section>')
+    "</section>", '  <p class="bron">Bron: Statbel, eigen berekeningen</p>\n</section>')
 
 gewesten = re.search(r'<section class="rood-blauw">.*?</section>', tests, flags=re.S)
 if gewesten is None:

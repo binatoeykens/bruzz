@@ -1173,7 +1173,7 @@ def gewesten_maand(kolom, titel, stap, wat="renovaties"):
   <details><summary>Waarom per woongebouw en niet per inwoner?</summary>
     <p class="sub">Een renovatievergunning geldt voor een heel gebouw. In Brussel wonen veel mensen in appartementsgebouwen, dus per inwoner zijn er minder gebouwen om te renoveren dan in Vlaanderen of Wallonië. Per inwoner zou Brussel daardoor altijd lager uitkomen, ook als het naar verhouding evenveel renoveert. Woongebouwen zijn huizen en appartementsgebouwen, zonder handelshuizen, op 1 januari 2026 (Statbel, gebouwenpark): {getal(WOONGEBOUWEN_GEWEST_2026[4000])} in Brussel, {getal(WOONGEBOUWEN_GEWEST_2026[2000])} in Vlaanderen en {getal(WOONGEBOUWEN_GEWEST_2026[3000])} in Wallonië. Dat aantal geldt voor alle jaren in de grafiek: het gebouwenpark groeit maar traag.</p>
   </details>
-  <p class="bronlijn">Bron: Statbel, bouwvergunningen en gebouwenpark (CC BY 4.0), eigen berekeningen</p>
+  <p class="bronlijn">Bron: Statbel, eigen berekeningen</p>
 </section>"""
 
 
