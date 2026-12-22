@@ -120,14 +120,14 @@ h1 { font:900 34px/1.02 var(--slab); letter-spacing:-.005em; color:var(--rood); 
 .notitie.rechts { transform:translateX(-100%); margin-left:6px; text-align:right; }
 .kruis { position:absolute; top:0; bottom:0; border-left:1px solid var(--as); }
 /* De lijn tekent zich van links naar rechts zodra de grafiek in beeld komt */
-.maand svg { clip-path:inset(-12px -12px -12px -12px); transition:clip-path var(--duur,2.2s) cubic-bezier(.45,.05,.55,.95); }
-.maand .notitie { transition:opacity .4s; }
+:is(.maand, .gewesten .plot) svg { clip-path:inset(-12px -12px -12px -12px); transition:clip-path var(--duur,2.2s) cubic-bezier(.45,.05,.55,.95); }
+:is(.maand, .gewesten .plot) .notitie { transition:opacity .4s; }
 .maand svg .stip { transition:opacity .4s; }
 /* Scrolly: een notitie verschijnt pas bij de stap waar ze over gaat (data-notities) */
 .maand .notitie.verborgen, .maand svg .stip.verborgen { opacity:0; }
-.maand.wacht svg { clip-path:inset(-12px 100% -12px -12px); transition:none; }
-.maand.wacht .notitie { opacity:0; transition:none; }
-@media (prefers-reduced-motion:reduce) { .maand svg, .maand .notitie, .markering, .kader-tekst { transition:none !important; } }
+:is(.maand, .gewesten .plot).wacht svg { clip-path:inset(-12px 100% -12px -12px); transition:none; }
+:is(.maand, .gewesten .plot).wacht .notitie { opacity:0; transition:none; }
+@media (prefers-reduced-motion:reduce) { :is(.maand, .gewesten .plot) svg, :is(.maand, .gewesten .plot) .notitie, .markering, .kader-tekst { transition:none !important; } }
 
 /* Scrolly: grafiek en roze kader blijven staan, de tekst in het kader wisselt per stap */
 .scrolly { display:grid; margin:36px 0 0; }
@@ -522,7 +522,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       requestAnimationFrame(() => requestAnimationFrame(() => item.target.classList.remove("wacht")));
     }
   }, { threshold: .5 });
-  for (const plot of document.querySelectorAll(".maand")) {
+  for (const plot of document.querySelectorAll(".maand, .gewesten .plot")) {
     const duur = 2.2;
     for (const n of plot.querySelectorAll(".notitie"))
       n.style.transitionDelay = (parseFloat(n.style.left) / 100 * duur).toFixed(2) + "s";
